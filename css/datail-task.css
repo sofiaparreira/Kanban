@@ -1,0 +1,246 @@
+
+/* ---------- DETALHES DA TAREFA MODAL ---------- */
+dialog {
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden; 
+}
+
+.task-details-modal[open] {
+  position: absolute;
+  float: left;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 82vw;
+  height: 82vh;
+  border: none;
+}
+
+.task-details-modal .modal-content {
+  padding: 48px;
+  background: #fff;
+  box-sizing: border-box;
+  border-radius: inherit; 
+  overflow: auto; 
+  max-height: calc(80vh);
+
+}
+
+.task-details-modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.btn-details-top {
+  background-color: white;
+  width: 32px;
+  height: 32px;
+  border: 1.8px solid rgb(221, 221, 221);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.detail-title {
+  font-size: 1.5em;
+  font-weight: 800;
+}
+
+
+
+.task-details-modal p,
+textarea {
+  color: var(--text-color-secondary);
+}
+
+textarea { 
+ min-height: 164px;
+}
+
+.task-details-modal .label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color)
+}
+
+.detail-desc {
+  min-height: 120px;
+
+  width: 100%;
+  border: 1.8px solid rgb(223, 223, 223);
+  padding: 12px;
+  border-radius: 8px;
+  outline: none;
+}
+
+
+
+/* --- STATUS --- */
+.status-detail {
+  width: fit-content;
+  border-radius: 6px;
+  padding: 4px 10px 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  position: relative;
+}
+
+/* barra lateral */
+.status-detail::before {
+  content: "";
+  width: 4px;
+  height: 100%;
+  border-radius: 4px;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.status-to-do {
+  color: var(--todo-text);
+}
+
+.status-to-do::before {
+  background: var(--todo-text);
+}
+
+.status-in-progress {
+  color: var(--in-progress-text);
+}
+
+.status-in-progress::before {
+  background: var(--in-progress-text);
+}
+
+.status-for-review {
+  color: var(--for-review-text);
+}
+
+.status-for-review::before {
+  background: var(--for-review-text);
+}
+
+.status-done {
+  color: var(--done-text);
+}
+
+.status-done::before {
+  background: var(--done-text);
+}
+
+/* --- status by column index (status-col-{index}) --- */
+.status-col-0 {
+  color: var(--todo-text);
+}
+.status-col-0::before { background: var(--todo-text); }
+
+.status-col-1 {
+  color: var(--in-progress-text);
+}
+.status-col-1::before { background: var(--in-progress-text); }
+
+.status-col-2 {
+  color: var(--for-review-text);
+}
+.status-col-2::before { background: var(--for-review-text); }
+
+.status-col-3 {
+  color: var(--in-production-text);
+}
+.status-col-3::before { background: var(--in-production-text); }
+
+.status-col-4 {
+  color: var(--validation-text);
+}
+.status-col-4::before { background: var(--validation-text); }
+
+.status-col-5 {
+  color: var(--done-text);
+}
+.status-col-5::before { background: var(--done-text); }
+
+.status-col-6 {
+  color: var(--paused-text);
+}
+.status-col-6::before { background: var(--paused-text); }
+
+/* --- container user --- */
+.container-user {
+  background-color: rgb(250, 250, 250);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px;
+  border-radius: 10px;
+  margin-top: 8px;
+    border: 1px solid rgb(235, 235, 235);
+
+}
+.container-user p {margin: 0px;}
+
+/* icone com primeira letra do usuário (solicitante e responsável) */
+.detail-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  border: 3px solid white;
+}
+
+/* textarea */
+.container-info  textarea {
+  background-color: rgb(250, 250, 250);
+  border: 1px solid rgb(235, 235, 235);
+  border-radius: 8px;
+  padding: 15px;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  
+}
+
+
+.requester-email {
+  font-size: 13px;
+}
+
+p {margin: 0px;}
+
+.document-item {
+  padding: 12px 16px;
+  border: 1px solid rgb(235, 235, 235);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.document-item i {
+    background-color: rgba(26, 62, 221, 0.089);
+      color: rgb(26, 62, 221);
+
+      padding: 10px;
+      border-radius: 10px;
+
+}
+.document-item a { color: rgb(26, 62, 221) !important;}
+.document-item a:hover {
+  text-decoration: underline !important;
+}

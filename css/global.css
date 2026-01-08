@@ -1,0 +1,218 @@
+:root {
+  --bg-color: #f8fafc;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  --text-color-secondary: rgb(104, 104, 104);
+  --text-color: #151d32;
+  --text-color-h4: rgb(160, 160, 160);
+
+  --primary-color: #5e69e0;
+  --primary-hover: #5560d1;
+
+  /*priority colors*/
+  --high-bg: #FFF1F2;
+  --high-border: #d3343428;
+  --high-text: #991B1B;
+
+  --medium-bg: #FFFBEB;
+  --medium-border: #fbbe242c;
+  --medium-text: #C55309;
+
+  --low-bg: #ECFDF5;
+  --low-border: #34d3992d;
+  --low-text: #567857;
+
+
+  /* status colors */
+  --todo-text: #2b819b;
+  --in-progress-text: #c43287;   
+  --for-review-text: #6b33c5;
+  --in-production-text: #e67e22;
+  --validation-text: #16a34a;
+  --done-text: #2f3ad4;
+  --paused-text: #64748b;
+
+
+  --text-muted: #64748b;
+  --secondary-color: #ffffff;
+  --task-bg: #ffffff;
+  --task-hover: #f8fafc;
+  --column-bg: #f1f5f9;
+  --border-color: #e2e8f0;
+  --cancel-color: #f1f5f9;
+  --confirm-color: #ef4444;
+  --confirm-hover-color: #dc2626;
+  --task-size: 52px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(51, 51, 51, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(1, 51, 51, 0.05);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(1, 51, 51, 0.04);
+}
+
+* {
+  font-family: "Inter", sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 2rem 0;
+}
+a { 
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer; 
+}
+
+h1, h2, h3 {margin: 0;}
+h1 {
+  color: var(--text-color);
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+h2, h3 {
+    color: var(--text-color);
+}
+h4 {
+  font-size: 11px;
+  color: var(--text-color-h4);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+.fs-7 {
+  font-size: 14px;
+}
+.cursor-pointer{
+  cursor: pointer;
+}
+.space-y-5 {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+}
+
+
+/* --- button default --- */
+.btn {
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  cursor: pointer;
+  border: none;
+  outline: none;
+
+  height: fit-content;
+  padding: 10px 32px;
+  border-radius: 500px;
+  transition: all 0.2s ease;
+}
+
+.btn:is(:active, :hover) {
+  opacity: 1;
+  background-color: var(--primary-hover);
+  color: white;
+}
+
+/* -- button back -- */
+.btn-back {
+  background-color: var(--primary-color); 
+  color: white;
+  border: 1px solid #e9e9e9;
+  width: 40px;
+  height: 34px;
+  border-radius: 500px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); 
+  transition: all 0.2s ease; 
+  cursor: pointer;
+}
+.btn-back i {
+  color: white; 
+  transition: transform 0.2s ease, color 0.2s ease; 
+}
+.btn-back:hover {
+  background-color: var(--primary-hover); 
+  color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12); 
+}
+.btn-back:hover i {
+  color: white;
+  transform: translateX(-2px); 
+}
+
+
+
+/* --- prioridade --- */
+.priority {
+  width: fit-content;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid;
+  text-transform: uppercase;
+
+}
+
+.priority-medium {
+  background-color: var(--medium-bg);
+  border-color: var(--medium-border);
+  color: var(--medium-text);
+}
+
+.priority-medium span {
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #FBBF24;
+}
+
+.priority-low {
+  background-color: var(--low-bg);
+  border-color: var(--low-border);
+  color: var(--low-text);
+}
+
+.priority-low span {
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #34D399;
+}
+
+.priority-high {
+  background-color: var(--high-bg);
+  border-color: var(--high-border);
+  color: var(--high-text);
+}
+
+.priority-high span {
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #d33434;
+}
+.container-info i {
+  color: var(--text-color-h4);
+}

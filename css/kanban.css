@@ -1,0 +1,525 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+
+.container {
+  width: 100%;
+  max-width: none;
+  padding: 0 2rem;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Make the app fill the viewport and prevent page scrolling
+   so all scrolling happens inside the columns/tasks only. */
+html, body, main {
+  height: 100vh;
+  overflow: hidden; /* disable page scroll */
+}
+
+.container {
+  /* take full viewport and layout header + columns */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.dialog-open {
+  overflow: hidden;
+  height: 100%;
+}
+
+.columns {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 auto; /* fill remaining height of .container */
+  gap: 1.5rem;
+  overflow-x: auto;
+  overflow-y: hidden; /* prevent vertical page scroll; tasks have their own vertical scroll */
+  padding: 1rem 0;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  width: 100%;
+  scrollbar-gutter: stable;
+  
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  padding-bottom: 12px; 
+}
+
+.columns::-webkit-scrollbar {
+  height: 10px;
+}
+.columns::-webkit-scrollbar-track {
+  background: transparent;
+}
+.columns::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.12);
+  border-radius: 6px;
+}
+
+.column {
+  flex: 0 0 320px; 
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.column-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem;
+  background: var(--secondary-color);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+/* barra lateral colorida baseada no índice da coluna */
+.column-title::before {
+  content: "";
+  width: 4px;
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Cores para cada coluna baseadas no data-column-index */
+.column[data-column-index="0"] .column-title::before {
+  background: var(--todo-text);
+}
+
+.column[data-column-index="1"] .column-title::before {
+  background: var(--in-progress-text);
+}
+
+.column[data-column-index="2"] .column-title::before {
+  background: var(--for-review-text);
+}
+
+.column[data-column-index="3"] .column-title::before {
+  background: var(--in-production-text);
+}
+
+.column[data-column-index="4"] .column-title::before {
+  background: var(--validation-text);
+}
+
+.column[data-column-index="5"] .column-title::before {
+  background: var(--done-text);
+}
+
+.column[data-column-index="6"] .column-title::before {
+  background: var(--paused-text);
+}
+
+.column-title h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex; 
+  align-items: center;
+  flex: 1; 
+}
+
+.column-title h3::after {
+  content: attr(data-tasks);
+  background: var(--primary-color);
+  margin-left: auto; 
+  border-radius: 6px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.2);
+  color: #ffffff;
+}
+
+.column-title button {
+  margin-left: auto;
+  font-size: 1.75rem;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.column-title button:hover {
+  background: var(--border-color);
+}
+
+.tasks {
+  background: var(--column-bg);
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  min-height: 200px;
+  display: flex; 
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  overflow-y: auto; 
+  max-height: none;
+  min-height: 0;
+
+}
+
+.tasks>* {
+  background: var(--task-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto; 
+  min-height: var(--task-size, 120px);
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.task {
+  cursor: grab;
+}
+
+.task:active {
+  cursor: grabbing;
+}
+
+.task.dragging {
+  cursor: grabbing;
+  box-shadow: var(--shadow-lg);
+  background: var(--column-bg);
+  opacity: 0.7;
+  transform: rotate(2deg);
+}
+
+.task.dragging * {
+  visibility: hidden;
+}
+
+.task:not(.dragging):hover {
+  background: var(--task-hover);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+.task menu {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+
+
+/* -- card > div -- */
+.task-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+  ;
+}
+
+.task-meta p {
+  color: var(--text-color-secondary);
+  font-size: 14px;
+  margin: 0px;
+}
+
+
+/* -- título do card -- */
+.task-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* -- prazo -- */
+.date {
+  color: var(--text-color-secondary);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+}
+.date i.fa-calendar {
+  color: var(--text-color-secondary);
+}
+
+/* --- cores para o bloco de data  --- */
+.date.upcoming {
+  color: var(--success-color, #16a34a); 
+}
+
+.date.overdue {
+  color: var(--danger-color, #ef4444); 
+}
+
+.time-left.upcoming {
+  color: var(--success-color, #16a34a);
+  font-weight: 500;
+}
+
+.time-left.overdue {
+  color: var(--danger-color, #ef4444);
+  font-weight: 500;
+}
+
+
+
+/* -- responsável --*/
+.assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px 5px 6px;
+  border-radius: 999px;
+  background: #f4f4f5;
+  font-size: 12px;
+  font-weight: 500;
+  color: #3f3f46;
+  width: fit-content;
+}
+
+.assignee-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ----- FILTERS ----- */
+.button-filter-default {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: white;
+  color: black;
+  border: 1px solid rgb(216, 216, 216);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.35s;
+}
+.button-filter-default:hover {
+  background-color: rgb(241, 241, 241);
+}
+
+.button-filter-selected {
+  background-color: rgb(0, 0, 0);
+    color: white;
+}
+.button-filter-selected:hover {
+  background-color: rgb(41, 41, 41);
+    color: white;
+}
+/* ------ */
+
+
+
+
+.confirm-modal[open] {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+.confirm-modal {
+  opacity: 0;
+  transform: translate(-50%, -50%) translateY(50px);
+  left: 50%;
+  top: 50%;
+  border: none;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s allow-discrete;
+  background: var(--secondary-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+.confirm-modal[open]::backdrop {
+  /* Lighter backdrop for light mode */
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.confirm-modal::backdrop {
+  background: rgba(0, 0, 0, 0);
+  transition: all 0.3s allow-discrete;
+}
+
+@starting-style {
+  .confirm-modal[open] {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(50px);
+  }
+
+  .confirm-modal[open]::backdrop {
+    background: rgba(0, 0, 0, 0);
+  }
+}
+
+.confirm-modal form {
+  padding: 2rem;
+  min-width: 400px;
+}
+
+.confirm-modal form>*:not(:last-child) {
+  margin-bottom: 1rem;
+}
+
+.confirm-modal h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.confirm-modal p {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.confirm-modal div.preview {
+  font-size: 0.875rem;
+  padding: 0.75rem;
+  background: var(--column-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--text-muted);
+}
+
+.confirm-modal menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.confirm-modal button {
+  opacity: 1;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.confirm-modal button#cancel {
+  background: var(--cancel-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.confirm-modal button#cancel:hover {
+  /* Light mode cancel button hover */
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+.confirm-modal button#confirm {
+  border-color: var(--confirm-color);
+  background: var(--confirm-color);
+  color: #fff;
+}
+
+.confirm-modal button#confirm:hover {
+  border-color: var(--confirm-hover-color);
+  background: var(--confirm-hover-color);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+}
+
+.tasks::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tasks::-webkit-scrollbar-track {
+  background: #f5f9fc;
+  border-radius: 4px;
+}
+
+.tasks::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.tasks::-webkit-scrollbar-thumb:hover {
+  background: #c4cedb;
+}
+
+
+
+
+@media (max-width: 767px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .confirm-modal form {
+    min-width: 300px;
+  }
+}
+
+/* Fixed bottom horizontal scrollbar */
+.columns {
+  /* reserve space so fixed scrollbar doesn't overlap content */
+  padding-bottom: 28px;
+}
+
+/* hide native horizontal scrollbar inside the columns container */
+.columns::-webkit-scrollbar {
+  display: none;
+}
+.columns {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.fixed-horizontal-scroll {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 6px; /* slightly above bottom to avoid OS taskbars */
+  height: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  z-index: 9999;
+  pointer-events: auto;
+}
+.fixed-horizontal-scroll .scroll-inner {
+  height: 1px; /* minimal height - actual width will be set by JS */
+}
+
+/* Optional: style the small scrollbar thumb so it's visible */
+.fixed-horizontal-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+.fixed-horizontal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.18);
+  border-radius: 6px;
+}
+.fixed-horizontal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}

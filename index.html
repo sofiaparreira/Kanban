@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="css/kanban.css" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/datail-task.css" />
+
+    <script src="js/kanban.js" defer></script>
+    <script src="js/detail-task.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+</head>
+
+<body>
+    <main>
+        <div class="container">
+            <section class="d-flex align-items-center justify-content-between mb-3">
+                <h1 class="">Kanban</h1>
+                <a href="/pages/create/index.html" title="Link para página de abrir chamado" class="btn">
+                    Abrir Chamado
+                </a>
+            </section>
+
+            <seciton class="d-flex align-items-center justify-content-start  gap-3">
+                <button class="button-filter-default button-filter-selected">
+                    <i class="fa-solid fa-users"></i>
+                    Todos
+                </button>
+                <button class="button-filter-default ">
+                    <i class="fa-solid fa-user"></i>
+                    Meus Cards
+                </button>
+            </seciton>
+
+
+            <section class="columns" id="columns">
+                <div class="column" data-column-index="0">
+                    <div class="column-title">
+                        <h3 data-tasks="0">Aguardando análise</h3>
+                    </div>
+                    <div class="tasks"></div>
+                </div>
+
+                <div class="column" data-column-index="1">
+                    <div class="column-title">
+                        <h3 data-tasks="0">Em análise</h3>
+                    </div>
+                    <div class="tasks"></div>
+                </div>
+
+                <div class="column" data-column-index="2">
+                    <div class="column-title">
+                        <h3 data-tasks="0">Aguardando documentação</h3>
+                    </div>
+                    <div class="tasks"></div>
+                </div>
+
+                <div class="column" data-column-index="3">
+                    <div class="column-title">
+                        <h3 data-tasks="0">Em Produção</h3>
+                    </div>
+                    <div class="tasks"></div>
+                </div>
+
+                <div class="column" data-column-index="4">
+                    <div class="column-title">
+                        <h3 data-tasks="0">Validação</h3>
+                    </div>
+                    <div class="tasks"></div>
+                </div>
+
+                <div class="column" data-column-index="5">
+                    <div class="column-title">
+                        <h3 data-tasks="0">Finalizado</h3>
+                    </div>
+                    <div class="tasks"></div>
+                </div>
+
+                <div class="column" data-column-index="6">
+                    <div class="column-title">
+                        <h3 data-tasks="0">Pausado</h3>
+                    </div>
+                    <div class="tasks"></div>
+                </div>
+        </div>
+        </section>
+
+        <!-- Barra de rolagem horizontal fixa no fundo da tela -->
+        <div class="fixed-horizontal-scroll" aria-hidden="true">
+            <div class="scroll-inner"></div>
+        </div>
+
+        <dialog class="task-details-modal">
+            <div class="modal-content">
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <h1 class="detail-title"></h1>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="btn-group">
+                            <button type="button" class="btn-details-top" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                <i class="fa-solid fa-ellipsis-vertical"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><button class="dropdown-item" id="editTask">Editar</button></li>
+                                <li><button class="dropdown-item" id="deleteTask">Excluir</button></li>
+                            </ul>
+                        </div>
+
+                        <button class="close-details btn-details-top">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+
+                    <div>
+                        <span class="detail-priority"></span>
+                        <span class="detail-status">Em progresso</span>
+                    </div>
+
+                    <div>
+                        <h4 class="fs-7 mb-1">Tipo de chamado: </h4>
+                        <p class="detail-type"></p>
+
+                    </div>
+                    <div>
+                        <h4 class="fs-7 mb-1">Descrição: </h4>
+                        <textarea class="detail-desc"></textarea>
+                    </div>
+
+
+                    <div>
+                        <h4 class="fs-7 mb-2">Responsável: </h4>
+                        <div class="assignee">
+                            <div class="detail-assignee-avatar">
+
+                            </div>
+                            <span class="detail-assignee"></span>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </dialog>
+
+
+        <dialog class="confirm-modal">
+            <form method="dialog">
+                <h3>Excluir tarefa?</h3>
+                <p>Você está prestes a excluir a seguinte tarefa:</p>
+                <div class="preview"></div>
+                <menu>
+                    <button type="button" id="cancel">Cancelar</button>
+                    <button id="confirm" value="confirm">Sim, excluir</button>
+                </menu>
+            </form>
+        </dialog>
+    </main>
+
+
+</body>
+
+</html>

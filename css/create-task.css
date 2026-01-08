@@ -1,0 +1,370 @@
+     .container {
+         width: min(800px, 95%);
+         margin: 0 auto;
+     }
+
+     .form-container {
+         background: var(--secondary-color);
+         padding: 2.5rem;
+         border-radius: 16px;
+         border: 1px solid var(--border-color);
+         box-shadow: var(--shadow-lg);
+     }
+
+     .form-group {
+         margin-bottom: 1rem;
+     }
+
+     .form-group label {
+         display: block;
+         font-size: 16px;
+         font-weight: 600;
+         color: var(--text-color);
+         margin-bottom: 0.15rem;
+     }
+
+     .form-group input[type="text"],
+     .form-group input[type="date"],
+     .form-group textarea,
+     .form-group select {
+         width: 100%;
+         padding: 12px 16px;
+         border: 1.8px solid var(--border-color);
+         border-radius: 8px;
+         font-size: 15px;
+         color: var(--text-color);
+         background: var(--secondary-color);
+         outline: none;
+         transition: all 0.2s ease;
+     }
+
+     .form-group input:focus,
+     .form-group textarea:focus,
+     .form-group select:focus {
+         border-color: var(--primary-color);
+         box-shadow: 0 0 0 3px rgba(94, 105, 224, 0.1);
+     }
+
+     .form-group textarea {
+         min-height: 120px;
+         resize: vertical;
+     }
+
+     .priority-options {
+         display: flex;
+         gap: 1rem;
+         flex-wrap: wrap;
+         border: none;
+     }
+
+     .priority-option {
+         flex: 1;
+         min-width: 120px;
+     }
+
+     .priority-option input[type="radio"] {
+         display: none;
+     }
+
+     .priority-option label {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         gap: 8px;
+         padding: 12px 20px;
+         border: 1.5px solid var(--border-color);
+         border-radius: 10px;
+         cursor: pointer;
+         transition: all 0.2s ease;
+         font-weight: 500;
+         font-size: 14px;
+         margin: 0px !important;
+         background: var(--secondary-color);
+     }
+
+     .priority-option label:hover {
+         transform: translateY(-1px);
+         box-shadow: var(--shadow-sm);
+     }
+
+     .priority-option input[type="radio"]:checked+label {
+         border-width: 2px;
+     }
+
+     .priority-low input[type="radio"]:checked+label {
+         background-color: var(--low-bg);
+         border-color: var(--low-border);
+         color: var(--low-text);
+         border: 2px solid;
+     }
+
+     .priority-medium input[type="radio"]:checked+label {
+         background-color: var(--medium-bg);
+         border-color: var(--medium-border);
+         color: var(--medium-text);
+         border: 2px solid;
+     }
+
+     .priority-high input[type="radio"]:checked+label {
+         background-color: var(--high-bg);
+         border-color: var(--high-border);
+         color: var(--high-text);
+         border: 2px solid;
+     }
+
+     .priority-dot {
+         display: inline-block;
+         width: 8px;
+         height: 8px;
+         border-radius: 50%;
+     }
+
+     .priority-low .priority-dot {
+         background-color: #34D399;
+     }
+
+     .priority-medium .priority-dot {
+         background-color: #FBBF24;
+     }
+
+     .priority-high .priority-dot {
+         background-color: #d33434;
+     }
+
+     .form-actions {
+         display: flex;
+         justify-content: flex-end;
+         gap: 1rem;
+         margin-top: 2rem;
+         padding-top: 1.5rem;
+         border-top: 1px solid var(--border-color);
+     }
+
+     .form-actions button {
+         font-size: 16px;
+         font-weight: 500;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         gap: 8px;
+         cursor: pointer;
+         border: none;
+         outline: none;
+         height: fit-content;
+         padding: 12px 32px;
+         border-radius: 500px;
+         transition: all 0.2s ease;
+     }
+
+     .btn-primary {
+         background-color: var(--primary-color);
+         color: white;
+     }
+
+     .btn-primary:hover {
+         background-color: var(--primary-hover);
+         transform: translateY(-1px);
+         box-shadow: var(--shadow-md);
+     }
+
+     .btn-secondary {
+         background-color: var(--column-bg);
+         color: var(--text-color);
+         border: 1px solid var(--border-color);
+     }
+
+     .btn-secondary:hover {
+         background-color: #e2e8f0;
+     }
+
+     .header-actions {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         margin-bottom: 32px;
+     }
+
+     .back-link {
+         display: inline-flex;
+         align-items: center;
+         gap: 8px;
+         color: var(--text-color-secondary);
+         text-decoration: none;
+         font-size: 15px;
+         font-weight: 500;
+         padding: 8px 16px;
+         border-radius: 8px;
+         transition: all 0.2s ease;
+     }
+
+     .back-link:hover {
+         background: var(--column-bg);
+         color: var(--text-color);
+     }
+
+
+     .form-group p {
+         font-size: 14px;
+         color: var(--text-color-secondary);
+     }
+
+     .form-group.date {
+         width: 30%;
+     }
+
+
+     /* --- Prioridade --- */
+     .btn-priority {
+         color: var(--primary-color);
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         background-color: transparent;
+         border: 1px solid var(--primary-color);
+         margin-top: 4px;
+         font-size: 14px;
+         border-radius: 500px;
+         padding: 10px 20px;
+         font-weight: 500;
+         transition: all 0.3s ease;
+         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+     }
+
+     .btn-priority:hover {
+         background-color: var(--primary-color);
+         color: white;
+         transform: translateY(-1px);
+         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+     }
+
+     .btn-priority:active {
+         transform: translateY(0);
+         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+     }
+
+     .btn-priority i {
+         font-size: 13px;
+         transition: transform 0.3s ease;
+     }
+
+     .btn-priority:hover i {
+         transform: rotate(90deg);
+     }
+
+     .btn-priority+.dropdown-menu {
+         border-radius: 12px;
+         border: 1px solid rgba(0, 0, 0, 0.08);
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+         padding: 8px 0;
+         margin-top: 8px;
+     }
+     .dropdown-menu { font-size: 14px;}
+
+     .priority-menu>li>a, .priority-selected {
+         display: flex;
+         align-items: center;
+         gap: 12px;
+     }
+
+     .priority-menu>li>a::before {
+         content: "";
+         width: 6px;
+         height: 6px;
+         background-color: #34D399;
+         border-radius: 50%;
+         display: inline-block;
+     }
+
+     .priority-menu li:nth-child(1) a::before {
+         background-color: #34c469;
+
+     }
+
+     .priority-menu li:nth-child(2) a::before {
+         background-color: #483ed4;
+
+     }
+
+     .priority-menu li:nth-child(3) a::before {
+         background-color: #e9c93a;
+
+     }
+
+     .priority-menu li:nth-child(3) a::before {
+         background-color: #EF4444;
+
+     }
+.priority-menu a:active {
+  background-color: var(--primary-color) !important;
+  color: white;
+}
+
+.priority-selected span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.priority-selected > span::before {
+    content: "";
+         width: 6px;
+         height: 6px;
+         background-color: #EF4444;
+         border-radius: 50%;
+         display: inline-block;
+}
+.container-priority-selected {
+    width: fit-content;
+    padding: 2px 12px;
+    border-radius: 8px;
+    
+}
+.container-priority-selected:hover {
+    background-color: rgba(14, 111, 255, 0.070);
+}
+
+.container-priority-selected:hover span {
+  color: rgb(14, 111, 255);
+}
+
+
+.priority-selected {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(41, 41, 41);
+}
+.priority-selected + i {color: var(--text-color-secondary)}
+.priority-selected + i:hover {
+    color: var(--primary-color);
+    transition: 0.3s;
+}
+
+
+
+
+
+     @media (max-width: 767px) {
+         .form-container {
+             padding: 1.5rem;
+         }
+
+         .priority-options {
+             flex-direction: column;
+         }
+
+         .priority-option {
+             min-width: 100%;
+         }
+
+         .form-actions {
+             flex-direction: column-reverse;
+         }
+
+         .form-actions button {
+             width: 100%;
+         }
+
+         h1 {
+             font-size: 1.5rem;
+         }
+     }

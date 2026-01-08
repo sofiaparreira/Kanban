@@ -1,0 +1,109 @@
+[
+  [
+    {
+      "title": "Setup",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus id pretium erat.",
+      "priority": "high",
+      "date": "2025-12-20",
+      "assignee": "João",
+      "type": "Website creation",
+      "requester": "Requester 1",
+      "requesterEmail": "requester1@company.com",
+      "department": "Marketing"
+    },
+    {
+      "title": "Docs",
+      "description": "Document project standards and guidelines.",
+      "priority": "low",
+      "date": "2025-12-22",
+      "assignee": "Pedro",
+      "type": "Website change",
+      "requester": "Requester 2",
+      "requesterEmail": "requester2@company.com",
+      "department": "Product"
+    },
+    {
+      "title": "SEO adjustments",
+      "description": "Optimize meta tags and page structure.",
+      "priority": "medium",
+      "date": "2025-12-26",
+      "assignee": "Ana",
+      "type": "Website optimization",
+      "requester": "Requester 4",
+      "requesterEmail": "requester4@company.com",
+      "department": "Growth"
+    }
+  ],
+  [
+    {
+      "title": "Layout",
+      "description": "Create landing page layout following brand guidelines.",
+      "priority": "medium",
+      "date": "2025-12-23",
+      "assignee": "Sofia",
+      "type": "Landing page creation",
+      "requester": "Requester 3",
+      "requesterEmail": "requester3@company.com",
+      "department": "Sales"
+    },
+    {
+      "title": "Responsive fixes",
+      "description": "Fix layout issues on mobile devices.",
+      "priority": "high",
+      "date": "2025-12-24",
+      "assignee": "Marcos",
+      "type": "UI adjustment",
+      "requester": "Requester 5",
+      "requesterEmail": "requester5@company.com",
+      "department": "Design"
+    }
+  ],
+  [
+    {
+      "title": "API",
+      "description": "Develop backend endpoints for authentication and users.",
+      "priority": "high",
+      "date": "2025-12-10",
+      "assignee": "Lucas",
+      "type": "System creation",
+      "requester": "Requester 3",
+      "requesterEmail": "requester3@company.com",
+      "department": "Sales"
+    },
+    {
+      "title": "Database migration",
+      "description": "Migrate legacy data to the new database schema.",
+      "priority": "medium",
+      "date": "2025-12-15",
+      "assignee": "Renata",
+      "type": "Database task",
+      "requester": "Requester 6",
+      "requesterEmail": "requester6@company.com",
+      "department": "IT"
+    }
+  ],
+  [
+    {
+      "title": "Review",
+      "description": "Code review and quality assurance.",
+      "priority": "low",
+      "date": "2025-12-28",
+      "assignee": "Guilherme",
+      "type": "System review",
+      "requester": "Requester 3",
+      "requesterEmail": "requester3@company.com",
+      "department": "Sales"
+    },
+    {
+      "title": "Approval meeting",
+      "description": "Final approval with stakeholders.",
+      "priority": "medium",
+      "date": "2025-12-30",
+      "assignee": "Carla",
+      "type": "Meeting",
+      "requester": "Requester 7",
+      "requesterEmail": "requester7@company.com",
+      "department": "Management"
+    }
+  ]
+]
